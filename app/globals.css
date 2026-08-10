@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+:root {
+  /* Paper & ink */
+  --paper: #f6f3ec;
+  --paper-raised: #fbf9f4;
+  --ink: #1e1c18;
+  --ink-soft: #55503f;
+  --line: #ded6c3;
+
+  /* Signature accent — moss, not terracotta */
+  --moss: #3c5a45;
+  --moss-deep: #2a4231;
+  --clay: #a8734a;
+
+  /* Type */
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-source-serif);
+  --font-mono: var(--font-mono);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-moss: var(--moss);
+  --color-moss-deep: var(--moss-deep);
+  --color-clay: var(--clay);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--moss);
+  color: var(--paper);
+}
+
+/* Hairline rule with the daemon mark centered — the signature motif */
+.daemon-rule {
+  position: relative;
+  border-top: 1px solid var(--line);
+  height: 1px;
+  margin: 3rem 0;
+}
+.daemon-rule::after {
+  content: "◆";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  color: var(--moss);
+  font-size: 0.5rem;
+  padding: 0 0.75rem;
+}
+
+.prose-daimon {
+  font-family: var(--font-body);
+  color: var(--ink);
+  line-height: 1.75;
+  font-size: 1.125rem;
+}
+.prose-daimon h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--ink);
+}
+.prose-daimon h3 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+.prose-daimon p {
+  margin-bottom: 1.25rem;
+}
+.prose-daimon a {
+  color: var(--moss-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--clay);
+}
+.prose-daimon blockquote {
+  border-left: 2px solid var(--moss);
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 1.5rem 0;
+}
+.prose-daimon ul, .prose-daimon ol {
+  margin: 1.25rem 0;
+  padding-left: 1.5rem;
+}
+.prose-daimon li {
+  margin-bottom: 0.5rem;
+}
+.prose-daimon img {
+  border-radius: 2px;
+  margin: 2rem 0;
+}
+.prose-daimon strong {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fadeIn 0.5s ease-out both;
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
